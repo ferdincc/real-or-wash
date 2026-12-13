@@ -2,6 +2,8 @@
 
 Solana onchain market intelligence built for the **CoinGecko × Superteam "Long Tail" Hackathon**.
 
+**Live app:** https://real-or-wash.vercel.app
+
 **Real or Wash?** New Solana pools often show millions in volume with almost nobody holding the token. This app takes the most active pools launched in the last 6, 24 or 72 hours and, for each one:
 
 - gives a **reality score (0–100)** for how organic its trading looks, built from five signals in CoinGecko data: selling vs buying wallets, average trade size, holders vs traders, supply spread and developer holding;
