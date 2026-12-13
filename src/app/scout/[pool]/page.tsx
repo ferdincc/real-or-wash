@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Attribution } from "@/components/Attribution";
 import { ErrorState } from "@/components/ErrorState";
 import { CardSkeleton, TableSkeleton } from "@/components/Skeletons";
 import { RealityMeter, SignalBars } from "@/components/charts/Bars";
@@ -84,6 +85,7 @@ async function PoolBody({ params }: { params: Promise<{ pool: string }> }) {
               <span>{pool.dex ?? "—"}</span>
               <span>· {age} old</span>
               <span>· data as of {fmtTime(poolRes.fetchedAt)}</span>
+              <Attribution className="text-sm" />
             </div>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { getNewPools, getTokenPrice, getTrendingPools, WSOL_MINT, type TrendingD
 import { detectUnusualActivity } from "@/lib/analysis/unusual";
 import { fmtPct, fmtTime, fmtUsd, pctClass } from "@/lib/format";
 import { AutoRefresh } from "@/components/AutoRefresh";
+import { Attribution } from "@/components/Attribution";
 import { ErrorState } from "@/components/ErrorState";
 import { PoolsTable, type PoolRow } from "@/components/PoolsTable";
 import { CardSkeleton, TableSkeleton } from "@/components/Skeletons";
@@ -28,6 +29,9 @@ export default function Home({ searchParams }: PageProps<"/market">) {
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">Solana market overview</h1>
           <p className="mt-1 text-sm text-zinc-400">
             Onchain pools, liquidity and volume from the CoinGecko API, with rule-based unusual-activity flags.
+          </p>
+          <p className="mt-1 text-sm">
+            <Attribution />
           </p>
         </div>
         <AutoRefresh intervalSeconds={60} />

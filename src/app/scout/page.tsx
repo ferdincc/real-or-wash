@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { Attribution } from "@/components/Attribution";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { CopyBrief } from "@/components/CopyBrief";
 import { ErrorState } from "@/components/ErrorState";
@@ -121,6 +122,9 @@ async function ScoutBody({ searchParams }: { searchParams: Promise<SP> }) {
 
   return (
     <>
+      <p className="mb-2 text-right text-sm">
+        <Attribution />
+      </p>
       {/* Headline numbers */}
       <section className="mb-6 grid gap-4 lg:grid-cols-4">
         <div className="rounded-xl border border-rose-500/30 bg-gradient-to-br from-rose-500/10 via-zinc-900/60 to-zinc-900/60 p-5 lg:col-span-2">
@@ -184,7 +188,7 @@ async function ScoutBody({ searchParams }: { searchParams: Promise<SP> }) {
       <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
         <div className="flex flex-wrap items-center gap-1">
           {SHOWS.map((v) => (
-            <Link key={v} href={href({ show: v })} className={chip(show === v)}>
+            <Link key={v} scroll={false} href={href({ show: v })} className={chip(show === v)}>
               {showLabel[v]}
             </Link>
           ))}
@@ -192,7 +196,7 @@ async function ScoutBody({ searchParams }: { searchParams: Promise<SP> }) {
         <div className="flex items-center gap-1">
           <span className="mr-1 text-zinc-500">Launched within</span>
           {AGE_OPTIONS.map((a) => (
-            <Link key={a} href={href({ age: a })} className={chip(opts.maxAgeHours === a)}>
+            <Link key={a} scroll={false} href={href({ age: a })} className={chip(opts.maxAgeHours === a)}>
               {a}h
             </Link>
           ))}
@@ -200,7 +204,7 @@ async function ScoutBody({ searchParams }: { searchParams: Promise<SP> }) {
         <div className="flex items-center gap-1">
           <span className="mr-1 text-zinc-500">Min liquidity</span>
           {LIQUIDITY_OPTIONS.map((l) => (
-            <Link key={l} href={href({ minLiq: l })} className={chip(opts.minLiquidityUsd === l)}>
+            <Link key={l} scroll={false} href={href({ minLiq: l })} className={chip(opts.minLiquidityUsd === l)}>
               {fmtUsd(l, { compact: true })}
             </Link>
           ))}
